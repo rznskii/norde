@@ -18,7 +18,23 @@
           <a href="/">NORDE</a>
         </div>
 
-        <nav class="navigation" aria-label="Основная навигация">
+        <button
+          class="header__burger"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav
+          class="navigation"
+          id="primary-navigation"
+          aria-label="Основная навигация"
+        >
           <ul class="navigation__list">
             <li class="navigation__item">
               <a href="/catalog" class="navigation__link">Каталог</a>
@@ -89,12 +105,14 @@
           </ul>
         </nav>
       </div>
+    </header>
+    <div class="main__wallpaper">
       <img
         class="header__background"
         src="/images/wallpaper/hero.png"
         alt="Фоновое изображение"
       />
-    </header>
+    </div>
 
     <main class="main">
       <section class="hero">
@@ -638,5 +656,45 @@
         </div>
       </div>
     </footer>
+
+    <script>
+      const header = document.querySelector(".header");
+      const burger = header.querySelector(".header__burger");
+      const navigation = header.querySelector(".navigation");
+
+      function setMenuOpen(isOpen) {
+        header.classList.toggle("is-open", isOpen);
+        burger.setAttribute("aria-expanded", String(isOpen));
+        burger.setAttribute(
+          "aria-label",
+          isOpen ? "Закрыть меню" : "Открыть меню",
+        );
+      }
+
+      burger.addEventListener("click", () => {
+        setMenuOpen(burger.getAttribute("aria-expanded") !== "true");
+      });
+
+      document.addEventListener("click", (event) => {
+        if (
+          event.target instanceof Node &&
+          !navigation.contains(event.target) &&
+          !burger.contains(event.target)
+        ) {
+          setMenuOpen(false);
+        }
+      });
+
+      navigation.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && header.classList.contains("is-open")) {
+          setMenuOpen(false);
+          burger.focus();
+        }
+      });
+    </script>
   </body>
 </html>
