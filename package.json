@@ -1,6 +1,7 @@
 {
   "devDependencies": {
-    "sass": "^1.108.2"
+    "sass": "^1.108.2",
+    "vite": "^8.4.1"
   },
   "name": "norde",
   "version": "1.0.0",
@@ -19,7 +20,10 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "sass": "sass --watch scss/main.scss:css/main.css scss/responsive.scss:css/responsive.css"
+    "sass": "sass --watch scss/main.scss:css/main.css scss/responsive.scss:css/responsive.css",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
